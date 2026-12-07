@@ -17,6 +17,48 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  check:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.15"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install poetry
+          poetry install
+      - name: Build resources
+        run: poetry run make runekit/_resources.py
+      - name: Compile and import check
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          poetry run python -W error::SyntaxWarning -m compileall -q runekit main.py
+          poetry run python - <<'EOF'
+          import importlib
+          import pkgutil
+          import sys
+
+          import runekit
+
+          failed = []
+          for mod in pkgutil.walk_packages(runekit.__path__, "runekit."):
+              if mod.name.startswith("runekit.game.quartz"):
+                  continue
+              try:
+                  importlib.import_module(mod.name)
+              except Exception as e:
+                  failed.append(f"{mod.name}: {e!r}")
+          print("\n".join(failed))
+          sys.exit(1 if failed else 0)
+          EOF
+
   build-linux:
     runs-on: ubuntu-24.04
     steps:

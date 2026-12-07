@@ -27,7 +27,7 @@ Pre-built binaries are available from the [continuous release](https://github.co
 |---|---|
 | **OS** | Linux (X11) — primary target |
 | **macOS** | macOS 14+ (experimental, untested — Accessibility + Screen Recording permissions required) |
-| **Python** | 3.11, 3.12, 3.13, or 3.14 |
+| **Python** | 3.11, 3.12, 3.13, 3.14, or 3.15 |
 | **RuneScape 3** | Official client must be **running** before you start RuneKit |
 | **Display server** | X11 required on Linux (Wayland is not supported) |
 
@@ -266,7 +266,7 @@ The codebase includes macOS support inherited from the original RuneKit project,
 
 ## Tech Stack
 
-- **Python 3.11–3.14** with [Poetry](https://python-poetry.org) for dependency management
+- **Python 3.11–3.15** with [Poetry](https://python-poetry.org) for dependency management
 - **PySide6 / Qt6** for the UI, web engine, and overlay system
 - **OpenCV** and **Pillow** for image processing (screen capture)
 - **xcffib** for X11 window detection
